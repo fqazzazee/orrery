@@ -16,3 +16,4 @@ dist/
 /.windsurf/
 /.mcp.json
 /local-only/
+build-kde/

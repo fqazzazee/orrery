@@ -38,10 +38,11 @@ const PAGES = [
     {id: 'lock', title: 'Lock screen', group: 'surface'},
     {id: 'dream', title: 'Screensaver', group: 'surface'},
     {id: 'about', title: 'About', group: 'about'},
-].filter(p => !(Host.onWindows && p.id === 'lock'));     // Windows has no live lock screen
+// Windows has no live lock screen; Plasma's lock screen cannot run the page.
+].filter(p => !((Host.onWindows || Host.onKde) && p.id === 'lock'));
 
 // Where the app's settings reach.
-const SHARED = Host.onWindows ? 'The live wallpaper and the screensaver' : 'The live wallpaper, the lock screen and the screensaver';
+const SHARED = Host.onWindows || Host.onKde ? 'The live wallpaper and the screensaver' : 'The live wallpaper, the lock screen and the screensaver';
 
 // The sections of the one long page there was, and the links that still
 // name them (the wallpaper picker's Settings opens 'wallpaper').
@@ -176,7 +177,7 @@ export class SettingsPage {
             ].join(' · ');
         }
         const nav = page => {
-            const inUse = (Host.onAndroid || Host.onWindows) && status[page.id];
+            const inUse = (Host.onAndroid || Host.onWindows || Host.onKde) && status[page.id];
             const badge = Host.onWindows && page.id === 'wallpaper' ? 'Running' : 'In use';
             return h('button', {class: 'row nav', 'data-page': page.id, onclick: () => this._go(page.id)},
                 h('div', {class: 'row-text'},
@@ -365,6 +366,44 @@ export class SettingsPage {
         ]);
     }
 
+    // On KDE Plasma: make Orrery the wallpaper, and say when the screensaver
+    // starts, since Plasma has no screensaver to ask. There is no lock screen
+    // page: kscreenlocker_greet has no Qt WebEngine to run the page in.
+    _kdeSetUp(surface, status) {
+        const act = action => () => {
+            Host.call(action);
+            this.refresh();
+            setTimeout(() => this.refresh(), 1500);
+        };
+        const button = (label, action) => h('button', {class: 'pill action', onclick: act(action)}, label);
+        const state = (title, on, sub, ...buttons) => h('div', {class: 'row'},
+            h('div', {class: 'row-text'},
+                h('div', {class: 'row-title'}, title, on ? h('span', {class: 'badge'}, '✓') : null),
+                h('div', {class: 'row-sub'}, sub)),
+            ...buttons);
+        if (surface === 'wallpaper') {
+            const on = !!status.wallpaper;
+            return this._group('Set up', 'wallpaper-use', [
+                state(on ? 'In use' : 'Not in use', on,
+                    'The solar system behind your desktop icons. Click anything on it for a card.',
+                    on ? null : button('Use Orrery', 'useWallpaper')),
+                state('Desktop and wallpaper', false,
+                    'Plasma’s own settings: pick another wallpaper there.',
+                    button('Open', 'wallpaperSettings')),
+            ]);
+        }
+        const starts = s => s.getRaw('dream/start');
+        return this._group('Set up', 'dream-use', [
+            this._switch('Start when idle', 'dream/start',
+                'Orrery fills every screen when the computer has sat idle. Any key or mouse movement ends it'),
+            this._number('Minutes', 'dream/start-minutes', 'Without input before it starts', 1, starts),
+            this._switch('On battery too', 'dream/on-battery', 'Off, it waits for the charger', starts),
+            state('Try it', false,
+                'Plasma still locks the screen on its own timer, set under Screen locking.',
+                button('Start', 'previewScreensaver')),
+        ]);
+    }
+
     _surfacePage(surface, status) {
         const own = key => `${surface}/${key}`;
         // On here and in the app.
@@ -387,6 +426,8 @@ export class SettingsPage {
             ], surface === 'lock' ? status.lockNote ?? null : null));
         } else if (Host.onWindows) {
             groups.push(this._windowsSetUp(surface, status));
+        } else if (Host.onKde) {
+            groups.push(this._kdeSetUp(surface, status));
         }
 
         groups.push(this._group('Clock', surface, [

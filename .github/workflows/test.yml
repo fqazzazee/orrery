@@ -20,6 +20,34 @@ jobs:
       - name: Unit tests
         run: make test
 
+  # Orrery for KDE Plasma. Ubuntu has no KDE Frameworks 6 yet: Arch has the
+  # current Plasma, as most people running it do.
+  kde:
+    runs-on: ubuntu-latest
+    container: archlinux:latest
+    steps:
+      - name: Install the build dependencies
+        run: |
+          pacman -Syu --noconfirm --needed -q base-devel cmake extra-cmake-modules qt6-webengine qt6-webchannel \
+            qt6-declarative kcoreaddons kdbusaddons ki18n kidletime libplasma
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Build Orrery for KDE
+        run: |
+          cmake -B build -S kde -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_COMPILE_WARNING_AS_ERROR=ON -Wno-dev
+          cmake --build build -j"$(nproc)"
+          DESTDIR="$PWD/stage" cmake --install build
+      - name: Check the installed files
+        run: |
+          for f in usr/bin/orrery usr/bin/orrery-idle usr/lib/qt6/qml/org/kde/orrery/qmldir \
+                   usr/share/orrery/app/web/index.html usr/share/orrery/app/lib/astro.js \
+                   usr/share/plasma/wallpapers/org.kde.orrery/metadata.json \
+                   usr/share/plasma/plasmoids/org.kde.orrery.panel/metadata.json \
+                   etc/xdg/autostart/org.kde.orrery.idle.desktop; do
+            test -e "stage/$f" || { echo "missing: $f" >&2; exit 1; }
+          done
+
   windows:
     runs-on: windows-latest
     steps:

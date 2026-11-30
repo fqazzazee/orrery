@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Orrery screensaver
+Comment=Starts Orrery's screensaver when the computer sits idle
+Exec=orrery-idle
+Icon=orrery
+OnlyShowIn=KDE;
+NoDisplay=true
+X-KDE-autostart-phase=2

@@ -4,7 +4,7 @@ A live solar system as your wallpaper. Every planet sits where it really is, and
 
 **[The project page](https://fqazzazee.github.io/orrery/)** shows it moving: up close, from afar, and everything between.
 
-Also on Android, as an app, a live wallpaper and a screensaver: **[Orrery for Android](https://github.com/fqazzazee/orrery-android)**. And on Windows, as an app, a screensaver and a live wallpaper: **[Orrery for Windows](#windows)**.
+Also on Android, as an app, a live wallpaper and a screensaver: **[Orrery for Android](https://github.com/fqazzazee/orrery-android)**. On KDE Plasma, as a live wallpaper you can click, an app, a screensaver and a panel widget: **[Orrery for KDE Plasma](#kde-plasma)**. And on Windows, as an app, a screensaver and a live wallpaper: **[Orrery for Windows](#windows)**.
 
 [![GNOME Shell 48–51](https://img.shields.io/badge/GNOME%20Shell-48%20%C2%B7%2049%20%C2%B7%2050%20%C2%B7%2051-4A86CF?logo=gnome&logoColor=white)](#install)
 [![GJS](https://img.shields.io/badge/GJS-ES%20modules-F7DF1E?logo=javascript&logoColor=black)](https://gjs.guide)
@@ -14,7 +14,8 @@ Also on Android, as an app, a live wallpaper and a screensaver: **[Orrery for An
 [![Fedora](https://img.shields.io/badge/Fedora-rpm-51A2DA?logo=fedora&logoColor=white)](#install)
 [![Debian and Ubuntu](https://img.shields.io/badge/Debian%20%7C%20Ubuntu-deb-A81D33?logo=debian&logoColor=white)](#install)
 [![Arch](https://img.shields.io/badge/Arch-pkg-1793D1?logo=archlinux&logoColor=white)](#install)
-[![KDE, XFCE, Sway, Hyprland](https://img.shields.io/badge/also-KDE%20%C2%B7%20XFCE%20%C2%B7%20Sway%20%C2%B7%20Hyprland-555555)](#other-desktops)
+[![KDE Plasma 6](https://img.shields.io/badge/KDE%20Plasma-6-1D99F3?logo=kde&logoColor=white)](#kde-plasma)
+[![XFCE, Sway, Hyprland](https://img.shields.io/badge/also-XFCE%20%C2%B7%20Sway%20%C2%B7%20Hyprland-555555)](#other-desktops)
 [![Android 8+](https://img.shields.io/badge/Android-8%2B-3DDC84?logo=android&logoColor=white)](#android)
 [![Windows 10 and 11](https://img.shields.io/badge/Windows-10%20%C2%B7%2011-0078D4)](#windows)
 [![Latest release](https://img.shields.io/github/v/release/fqazzazee/orrery?color=FFC46B)](https://github.com/fqazzazee/orrery/releases/latest)
@@ -151,9 +152,10 @@ The Activities overview and workspace switches show the solar system, still movi
 
 ## Status
 
-Stable: [v1.6.1](https://github.com/fqazzazee/orrery/releases/tag/v1.6.1) is the latest release.
+Stable: [v1.7.0](https://github.com/fqazzazee/orrery/releases/tag/v1.7.0) is the latest release.
 
 - **GNOME:** tested in a real GNOME Shell on 48, 49, 50 and 51, each in a container, both from source and from the installed RPM and DEB packages.
+- **KDE Plasma:** new. Built and tried on Plasma 6.8 on Wayland, with Folder View's desktop icons. Its packages are built on Fedora, Debian 13 and Arch, for x86_64.
 - **Other desktops:** the `orrery-wallpaper` companion's live background is tested in Sway, and its pictures render on Fedora, Debian and Arch.
 - **Windows:** new, and built and tried on Windows 11. The downloads are not signed yet.
 - **Mission dates:** dates after today are the published plans, and may change.
@@ -172,7 +174,7 @@ The GNOME extension stays the main version, and both will share the same astrono
 From the [latest release](https://github.com/fqazzazee/orrery/releases/latest). Orrery runs on **GNOME 48, 49, 50 and 51**.
 
 ```bash
-v=1.6.1   # the release's version
+v=1.7.0   # the release's version
 url=https://github.com/fqazzazee/orrery/releases/download/v$v
 # Fedora, RHEL, openSUSE (zypper install works the same)
 sudo dnf install $url/gnome-shell-extension-orrery-$v-1.noarch.rpm
@@ -197,9 +199,45 @@ The scene covers the main monitor. The others get a solar system of their own (s
 
 Clicks reach the scene wherever no window covers the desktop. A desktop-icons extension draws a window over the whole desktop, which takes those clicks instead.
 
+### KDE Plasma
+
+**Orrery for KDE Plasma** is the whole thing on Plasma 6, with the same page, cards, timeline, stories and settings as the Windows and Android apps:
+
+- **A live wallpaper you can click.** Click a planet, a moon or a spacecraft on the desktop and its card comes up. Your desktop icons, selecting them, and the desktop's right-click menu all work as before.
+- **An app** with the whole orrery to explore: scroll to zoom, drag to turn, double-click a planet to fly in, and scrub the timeline. F11 makes it full screen.
+- **A screensaver** on every screen when the computer sits idle. Any key or mouse movement ends it. It waits while a video plays or something else keeps the screen on, and on battery unless you say otherwise. Plasma still locks the screen on its own timer.
+- **A panel widget**, in the panel or the system tray, to open the app or the screensaver and change what the wallpaper shows: replay or live, the speed, a tour, and the cards.
+
+From the [latest release](https://github.com/fqazzazee/orrery/releases/latest), for Plasma 6 on x86_64:
+
+```bash
+v=1.7.0   # the release's version
+url=https://github.com/fqazzazee/orrery/releases/download/v$v
+# Fedora (Plasma 6)
+sudo dnf install $url/orrery-kde-$v-1.x86_64.rpm
+# Debian 13+, Kubuntu 25.04+, KDE neon
+curl -LO $url/orrery-kde_${v}-1_amd64.deb
+sudo apt install ./orrery-kde_${v}-1_amd64.deb
+# Arch, Manjaro, EndeavourOS, CachyOS
+curl -LO $url/orrery-kde-$v-1-x86_64.pkg.tar.zst
+sudo pacman -U orrery-kde-$v-1-x86_64.pkg.tar.zst
+```
+
+Then log out and back in, and:
+
+1. **The wallpaper:** right-click the desktop, choose **Desktop and Wallpaper**, and pick **Orrery** as the wallpaper type. Or open **Orrery** from the app menu and, in its settings, choose **Live wallpaper › Use Orrery**.
+2. **The panel widget:** right-click the panel, choose **Add Widgets**, and drag **Orrery** onto it. It can also live in the system tray, under the tray's **Configure System Tray › Entries**.
+3. **The screensaver:** in Orrery's settings, under **Screensaver**, turn on **Start when idle** and choose the minutes. **Try it › Start** shows it now.
+
+Orrery doesn't draw Plasma's lock screen: the lock screen can't run the web view Orrery draws with, so keep another wallpaper there.
+
+Orrery keeps its settings in `~/.config/orrery/settings.json`, shared by the wallpaper, the widget, the app and the screensaver. The wallpaper starts with its fact cards on, since clicking for them is the point. The widget's **Cards when I click the desktop** turns them off.
+
+Building it yourself, and trying a checkout in your own session with `kde/dev.sh`, is described under [Development](#development).
+
 ### Other desktops
 
-GNOME Shell extensions only run in GNOME Shell. For **KDE Plasma, XFCE, Cinnamon, MATE, Budgie, LXQt, Sway, Hyprland** and the rest, there is `orrery-wallpaper`, in the same three package formats. It draws the same solar system, without the clicking.
+GNOME Shell extensions only run in GNOME Shell, and [KDE Plasma](#kde-plasma) has its own version. For **XFCE, Cinnamon, MATE, Budgie, LXQt, Sway, Hyprland** and the rest, there is `orrery-wallpaper`, in the same three package formats. It draws the same solar system, without the clicking. It works on KDE Plasma too, if you would rather have a still picture.
 
 <img alt="The picture orrery-wallpaper draws: the solar system on 24 October 2026, with the mission list and a fact card" src="docs/screenshots/other-desktops.webp">
 
@@ -225,9 +263,9 @@ Download the APK from its [latest release](https://github.com/fqazzazee/orrery-a
 
 From the [latest release](https://github.com/fqazzazee/orrery/releases/latest), on Windows 10 or 11 (x64 or Arm):
 
-- **`Orrery-1.6.1-win-x64-setup.exe`** installs it just for you, with no admin rights. It can make Orrery your screensaver and start the live wallpaper with Windows. The settings page has the same switches later on.
-- **`Orrery-1.6.1-win-x64.zip`** is the same, to unzip anywhere and run `Orrery.exe`. Right-click `Orrery.scr` and choose **Install** to use it as the screensaver.
-- **`Orrery-1.6.1-lively.zip`** is for [Lively Wallpaper](https://www.rocksdanister.com/lively/): drag it into Lively's window.
+- **`Orrery-1.7.0-win-x64-setup.exe`** installs it just for you, with no admin rights. It can make Orrery your screensaver and start the live wallpaper with Windows. The settings page has the same switches later on.
+- **`Orrery-1.7.0-win-x64.zip`** is the same, to unzip anywhere and run `Orrery.exe`. Right-click `Orrery.scr` and choose **Install** to use it as the screensaver.
+- **`Orrery-1.7.0-lively.zip`** is for [Lively Wallpaper](https://www.rocksdanister.com/lively/): drag it into Lively's window.
 
 The `-arm64` files are for Arm PCs. Orrery needs the Microsoft Edge WebView2 Runtime, which comes with Windows 11; the installer fetches it if it is missing. `SHA256SUMS-windows` checks the downloads.
 
@@ -271,13 +309,23 @@ Building it yourself is described in [`windows/README.md`](windows/README.md).
 make test                    # unit tests for the orbital math, every mission path and every card (gjs only)
 make test-shell RELEASE=45   # run it in a real GNOME Shell 51 in a container (44: GNOME 50, 43: 49;
                              #   DISTRO=debian RELEASE=trixie: 48), and report any JavaScript error
-make dist                    # build the zip and the rpm, deb and Arch packages into dist/ (podman or docker)
+make dist                    # build the zip and the rpm, deb and Arch packages into dist/, KDE's included (podman or docker)
 tools/fit-waypoints.py [id]  # refit mission waypoints against JPL Horizons (needs network)
 ```
 
-To release, push a tag like `v1.6.1` that matches `version-name` in `metadata.json`. GitHub Actions then builds every package, the Windows zips, installers and Lively package included, and a last job with the only write access publishes them as a release.
+To release, push a tag like `v1.7.0` that matches `version-name` in `metadata.json`. GitHub Actions then builds every package, the Windows zips, installers and Lively package included, and a last job with the only write access publishes them as a release.
 
 The Windows app lives in [`windows/`](windows); `windows/build.ps1` builds its packages into `dist/windows/` (see [`windows/README.md`](windows/README.md)).
+
+Orrery for KDE Plasma lives in [`kde/`](kde). It needs CMake, extra-cmake-modules, Qt 6 with WebEngine and WebChannel, KDE Frameworks 6 (Config, CoreAddons, DBusAddons, I18n, IdleTime) and libplasma:
+
+```sh
+kde/dev.sh                   # build it, install it into ~/.local and restart plasmashell to load it
+kde/dev.sh --uninstall       # take it out again
+cmake -B build -S kde -DCMAKE_INSTALL_PREFIX=/usr && cmake --build build && sudo cmake --install build
+```
+
+It shows the same page as the Windows app (`windows/web`, drawn with `lib/`): `kde/src/qml` is the QML module that holds the page and the shared settings, `kde/src/app` the app and the screensaver, `kde/src/idle` the helper that starts the screensaver, and `kde/plasma` the wallpaper and the panel widget.
 
 The project page lives in [`docs/`](docs). Its screenshots and clips were recorded from the extension itself, running in a headless GNOME Shell.
 

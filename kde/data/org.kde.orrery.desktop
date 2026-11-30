@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Orrery
+GenericName=Solar System
+Comment=A live solar system with the spacecraft of the space age
+Exec=orrery
+Icon=orrery
+Categories=Education;Science;Astronomy;
+Keywords=planets;space;solar system;wallpaper;screensaver;
+StartupNotify=true

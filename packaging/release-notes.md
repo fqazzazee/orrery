@@ -1,17 +1,15 @@
 Orrery, a live, OLED-black solar system as your wallpaper, ready for extensions.gnome.org.
 
-## What's new in 1.6.1
+## What's new in 1.7.0
 
-A release of fixes, from a full code review and a security review.
+**Orrery for KDE Plasma.** The whole orrery on Plasma 6, with the same cards, timeline, stories and settings as the Windows and Android apps:
 
-- **Your own music plays in a helper, not in GNOME Shell.** Files in your music folder are now decoded in a small process of their own, sound only, with no streaming plugins, so a broken or hostile file can't crash the desktop or make it fetch from the network. A file that won't play is skipped.
-- **Missions:** clicking a mission in the list after turning missions on or off, or after a story, no longer freezes the dates and the cards. BepiColombo no longer vanishes from late February to late May 2026, Chandrayaan-2 and Artemis I no longer jump between legs, and Juno no longer jumps near Jupiter.
-- **Close-ups:** going from one planet to another quickly no longer leaves a frozen copy of the first behind. A spacecraft passing a planet gets its ring and its line to the card again.
-- **Screensaver:** it no longer fills the log with warnings each time it starts its own scenes.
-- **Smaller things:** Mercury and Venus alignments are the ones in front of the Sun, durations no longer read "1 min 60 s", and the mission list follows the "interactive" setting.
-- **`orrery-wallpaper`:** pictures match your screen, including fractional scaling, instead of always 4K. Desktops that only reload a new file now update. Only one `swaybg` runs at a time, COSMIC gets its wallpaper set, `live --date` holds that date, and the live service stops retrying where there is no layer-shell.
-- **Windows:** the wallpaper starts again after it is stopped, upgrades and uninstalls stop the screensaver too, uninstalling removes "Start with Windows", folder music stops when the page is hidden, and one bad file no longer ends the music.
-- **Releases** are built with a read-only token, and only the last step, which runs no build code, can publish them.
+- **A live wallpaper you can click.** Pick Orrery under **Desktop and Wallpaper**, then click a planet, a moon or a spacecraft on the desktop for its card. Desktop icons, selecting them and the right-click menu work as before.
+- **An app** with everything to explore: zoom, turn, fly in to a planet and scrub the timeline.
+- **A screensaver** on every screen when the computer sits idle, after the minutes you choose. Any key or mouse movement ends it. It waits while a video plays or something else keeps the screen on, and on battery unless you allow it.
+- **A panel widget**, in the panel or the system tray, to open the app or the screensaver and change the wallpaper's clock, speed, tour and cards.
+
+The wallpaper, the widget, the app and the screensaver share one set of settings, in `~/.config/orrery/settings.json`.
 
 ## Install
 
@@ -19,12 +17,22 @@ A release of fixes, from a full code review and a security review.
 
 | Distribution | File | Command |
 |---|---|---|
-| Fedora, RHEL, openSUSE | `gnome-shell-extension-orrery-1.6.1-1.noarch.rpm` | `sudo dnf install ./gnome-shell-extension-orrery-1.6.1-1.noarch.rpm` (openSUSE: `sudo zypper install ./…`) |
-| Debian 13+, Ubuntu 25.04+, Pop!_OS, Mint | `gnome-shell-extension-orrery_1.6.1-1_all.deb` | `sudo apt install ./gnome-shell-extension-orrery_1.6.1-1_all.deb` |
-| Arch, Manjaro, EndeavourOS | `gnome-shell-extension-orrery-1.6.1-1-any.pkg.tar.zst` | `sudo pacman -U gnome-shell-extension-orrery-1.6.1-1-any.pkg.tar.zst` |
+| Fedora, RHEL, openSUSE | `gnome-shell-extension-orrery-1.7.0-1.noarch.rpm` | `sudo dnf install ./gnome-shell-extension-orrery-1.7.0-1.noarch.rpm` (openSUSE: `sudo zypper install ./…`) |
+| Debian 13+, Ubuntu 25.04+, Pop!_OS, Mint | `gnome-shell-extension-orrery_1.7.0-1_all.deb` | `sudo apt install ./gnome-shell-extension-orrery_1.7.0-1_all.deb` |
+| Arch, Manjaro, EndeavourOS | `gnome-shell-extension-orrery-1.7.0-1-any.pkg.tar.zst` | `sudo pacman -U gnome-shell-extension-orrery-1.7.0-1-any.pkg.tar.zst` |
 | Any distribution, just for you | `orrery@fqazzazee.github.io.shell-extension.zip` | `gnome-extensions install orrery@fqazzazee.github.io.shell-extension.zip` |
 
-**KDE Plasma, XFCE, Cinnamon, MATE, Budgie, LXQt, Sway, Hyprland and others** — install `orrery-wallpaper` (same three formats), then:
+**KDE Plasma 6 (x86_64)** — install `orrery-kde`, log out and back in, then pick **Orrery** under **Desktop and Wallpaper**, and add the **Orrery** widget to your panel:
+
+| Distribution | File | Command |
+|---|---|---|
+| Fedora | `orrery-kde-1.7.0-1.x86_64.rpm` | `sudo dnf install ./orrery-kde-1.7.0-1.x86_64.rpm` |
+| Debian 13+, Kubuntu 25.04+, KDE neon | `orrery-kde_1.7.0-1_amd64.deb` | `sudo apt install ./orrery-kde_1.7.0-1_amd64.deb` |
+| Arch, Manjaro, EndeavourOS, CachyOS | `orrery-kde-1.7.0-1-x86_64.pkg.tar.zst` | `sudo pacman -U orrery-kde-1.7.0-1-x86_64.pkg.tar.zst` |
+
+The screensaver is off until you turn it on in Orrery's settings, under **Screensaver**.
+
+**XFCE, Cinnamon, MATE, Budgie, LXQt, Sway, Hyprland and others** (and KDE, for a still picture) — install `orrery-wallpaper` (same three formats), then:
 
 - `systemctl --user enable --now orrery-wallpaper` keeps your wallpaper showing the solar system as it is right now, redrawn every 10 minutes.
 - `systemctl --user enable --now orrery-wallpaper-live` instead runs an animated background on Wayland compositors with layer-shell (Sway, Hyprland, niri, labwc, river, Wayfire, COSMIC).
@@ -34,13 +42,13 @@ A release of fixes, from a full code review and a security review.
 
 | File | What it is |
 |---|---|
-| `Orrery-1.6.1-win-x64-setup.exe` | The installer, just for you, no admin rights. It can make Orrery your screensaver and start the live wallpaper with Windows. |
-| `Orrery-1.6.1-win-x64.zip` | The same, to unzip anywhere and run `Orrery.exe`. |
-| `Orrery-1.6.1-lively.zip` | The live wallpaper for [Lively Wallpaper](https://www.rocksdanister.com/lively/): drag it into Lively. |
+| `Orrery-1.7.0-win-x64-setup.exe` | The installer, just for you, no admin rights. It can make Orrery your screensaver and start the live wallpaper with Windows. |
+| `Orrery-1.7.0-win-x64.zip` | The same, to unzip anywhere and run `Orrery.exe`. |
+| `Orrery-1.7.0-lively.zip` | The live wallpaper for [Lively Wallpaper](https://www.rocksdanister.com/lively/): drag it into Lively. |
 
 The `-arm64` files are for Arm PCs, and `SHA256SUMS-windows` checks them. They are not signed yet, so SmartScreen may stop the installer: click **More info**, then **Run anyway**.
 
-`orrery-1.6.1.tar.gz` is the source, `PKGBUILD` and the `.spec` files build the packages, and `SHA256SUMS` checks the downloads.
+`orrery-1.7.0.tar.gz` is the source, `PKGBUILD` and the `.spec` files build the packages, and `SHA256SUMS` checks the downloads.
 
 ## What it does
 

@@ -5,11 +5,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Orrery — the solar system, live on your desktop</title>
-  <meta name="description" content="Orrery turns your Linux desktop into a live solar system: planets where they really are, over 100 spacecraft on their real paths, moons, comets and the Oort cloud, drawn in pure black for OLED screens. A GNOME Shell extension for GNOME 48 to 51, with a companion for KDE, XFCE, Sway, Hyprland and more, and apps for Windows and Android.">
+  <meta name="description" content="Orrery turns your Linux desktop into a live solar system: planets where they really are, over 100 spacecraft on their real paths, moons, comets and the Oort cloud, drawn in pure black for OLED screens. A GNOME Shell extension for GNOME 48 to 51, a live wallpaper, app and screensaver for KDE Plasma 6, a companion for XFCE, Sway, Hyprland and more, and apps for Windows and Android.">
   <meta name="theme-color" content="#000000">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Orrery — the solar system, live on your desktop">
-  <meta property="og:description" content="Planets where they really are, over 100 spacecraft on their real paths, moons, comets and the Oort cloud, in pure OLED black. For GNOME, KDE, XFCE, Sway, Hyprland and more, Windows and Android.">
+  <meta property="og:description" content="Planets where they really are, over 100 spacecraft on their real paths, moons, comets and the Oort cloud, in pure OLED black. For GNOME, KDE Plasma, XFCE, Sway, Hyprland and more, Windows and Android.">
   <meta property="og:url" content="https://fqazzazee.github.io/orrery/">
   <meta property="og:image" content="https://fqazzazee.github.io/orrery/social-preview.png">
   <meta property="og:image:width" content="1280">
@@ -70,18 +70,20 @@
       and the spacecraft of the space age flying the paths they really flew.</p>
     <p class="sub">Click a planet for its story, fly in to its moons and satellites, scrub through
       sixty years of missions, or pull back past the Voyagers to the Oort cloud. All of it in
-      <b>pure black for OLED screens</b>. A <b>GNOME Shell extension</b>, with a companion for
-      <b>KDE, XFCE, Cinnamon, Sway, Hyprland</b> and more. Also on <b><a href="#windows">Windows</a></b> and
+      <b>pure black for OLED screens</b>. A <b>GNOME Shell extension</b>, and on
+      <b><a href="#kde">KDE Plasma</a></b> a live wallpaper you can click, with a companion for
+      <b>XFCE, Cinnamon, Sway, Hyprland</b> and more. Also on <b><a href="#windows">Windows</a></b> and
       <b><a href="#android">Android</a></b>, as an app, a live wallpaper and a screensaver.</p>
     <div class="actions">
-      <a class="button primary" href="#install">Install v1.6.1</a>
+      <a class="button primary" href="#install">Install v1.7.0</a>
       <a class="button" href="https://github.com/fqazzazee/orrery/releases/latest">Releases</a>
       <a class="button" href="https://github.com/fqazzazee/orrery">Source on GitHub</a>
+      <a class="button" href="#kde">KDE Plasma</a>
       <a class="button" href="#windows">Windows</a>
       <a class="button" href="https://github.com/fqazzazee/orrery-android">Android</a>
     </div>
     <div class="versions">
-      <span>GNOME 48 · 49 · 50 · 51</span><span>Fedora · Debian · Ubuntu · Arch</span><span>KDE · XFCE · Sway · Hyprland</span><span>Windows 10 · 11</span><span>Android 8+</span>
+      <span>GNOME 48 · 49 · 50 · 51</span><span>Fedora · Debian · Ubuntu · Arch</span><span>KDE Plasma 6</span><span>XFCE · Sway · Hyprland</span><span>Windows 10 · 11</span><span>Android 8+</span>
     </div>
     <div class="screen">
       <video src="media/hero.mp4" poster="screenshots/desktop.webp" autoplay muted loop playsinline
@@ -308,23 +310,50 @@
         out and back in and turn on Orrery in Extensions.</p>
       <div class="distros">
         <div><h3>Fedora, RHEL, openSUSE</h3>
-<pre class="term"><span class="p">$ </span>sudo dnf install https://github.com/fqazzazee/orrery/releases/download/v1.6.1/gnome-shell-extension-orrery-1.6.1-1.noarch.rpm</pre></div>
+<pre class="term"><span class="p">$ </span>sudo dnf install https://github.com/fqazzazee/orrery/releases/download/v1.7.0/gnome-shell-extension-orrery-1.7.0-1.noarch.rpm</pre></div>
         <div><h3>Debian 13+, Ubuntu 25.04+, Mint, Pop!_OS</h3>
-<pre class="term"><span class="p">$ </span>curl -LO https://github.com/fqazzazee/orrery/releases/download/v1.6.1/gnome-shell-extension-orrery_1.6.1-1_all.deb
-<span class="p">$ </span>sudo apt install ./gnome-shell-extension-orrery_1.6.1-1_all.deb</pre></div>
+<pre class="term"><span class="p">$ </span>curl -LO https://github.com/fqazzazee/orrery/releases/download/v1.7.0/gnome-shell-extension-orrery_1.7.0-1_all.deb
+<span class="p">$ </span>sudo apt install ./gnome-shell-extension-orrery_1.7.0-1_all.deb</pre></div>
         <div><h3>Arch, Manjaro, EndeavourOS</h3>
-<pre class="term"><span class="p">$ </span>curl -LO https://github.com/fqazzazee/orrery/releases/download/v1.6.1/gnome-shell-extension-orrery-1.6.1-1-any.pkg.tar.zst
-<span class="p">$ </span>sudo pacman -U gnome-shell-extension-orrery-1.6.1-1-any.pkg.tar.zst</pre></div>
+<pre class="term"><span class="p">$ </span>curl -LO https://github.com/fqazzazee/orrery/releases/download/v1.7.0/gnome-shell-extension-orrery-1.7.0-1-any.pkg.tar.zst
+<span class="p">$ </span>sudo pacman -U gnome-shell-extension-orrery-1.7.0-1-any.pkg.tar.zst</pre></div>
         <div><h3>Any distribution, just for you</h3>
-<pre class="term"><span class="p">$ </span>curl -LO https://github.com/fqazzazee/orrery/releases/download/v1.6.1/orrery@fqazzazee.github.io.shell-extension.zip
+<pre class="term"><span class="p">$ </span>curl -LO https://github.com/fqazzazee/orrery/releases/download/v1.7.0/orrery@fqazzazee.github.io.shell-extension.zip
 <span class="p">$ </span>gnome-extensions install orrery@fqazzazee.github.io.shell-extension.zip</pre></div>
       </div>
       <p class="label" style="margin-top: 22px">then, after logging back in</p>
 <pre class="term"><span class="p">$ </span>gnome-extensions enable orrery@fqazzazee.github.io</pre>
 
+      <div id="kde" style="margin-top: 50px; scroll-margin-top: 70px">
+        <h3>On KDE Plasma? Orrery for KDE Plasma</h3>
+        <p style="max-width: 820px">The whole orrery on Plasma 6, four ways in one package: a <b>live wallpaper</b>
+          you can click, where a planet or a spacecraft brings up its card while your desktop icons and
+          right-click menu work as before; an <b>app</b> to zoom, turn, fly in and scrub the timeline; a
+          <b>screensaver</b> on every screen when the computer sits idle, which waits while a video plays;
+          and a <b>panel widget</b> to open them and change what the wallpaper shows. For x86_64.</p>
+        <div class="distros">
+          <div><h3>Fedora</h3>
+<pre class="term"><span class="p">$ </span>sudo dnf install https://github.com/fqazzazee/orrery/releases/download/v1.7.0/orrery-kde-1.7.0-1.x86_64.rpm</pre></div>
+          <div><h3>Debian 13+, Kubuntu 25.04+, KDE neon</h3>
+<pre class="term"><span class="p">$ </span>curl -LO https://github.com/fqazzazee/orrery/releases/download/v1.7.0/orrery-kde_1.7.0-1_amd64.deb
+<span class="p">$ </span>sudo apt install ./orrery-kde_1.7.0-1_amd64.deb</pre></div>
+          <div><h3>Arch, Manjaro, EndeavourOS, CachyOS</h3>
+<pre class="term"><span class="p">$ </span>curl -LO https://github.com/fqazzazee/orrery/releases/download/v1.7.0/orrery-kde-1.7.0-1-x86_64.pkg.tar.zst
+<span class="p">$ </span>sudo pacman -U orrery-kde-1.7.0-1-x86_64.pkg.tar.zst</pre></div>
+        </div>
+        <p class="label" style="margin-top: 22px">then log out and back in, and</p>
+        <ol style="max-width: 820px">
+          <li><b>The wallpaper:</b> right-click the desktop, choose <b>Desktop and Wallpaper</b>, and pick <b>Orrery</b>
+            as the wallpaper type.</li>
+          <li><b>The widget:</b> right-click the panel, choose <b>Add Widgets</b>, and drag <b>Orrery</b> onto it.</li>
+          <li><b>The screensaver:</b> open <b>Orrery</b> from the app menu; in its settings,
+            <b>Screensaver › Start when idle</b>.</li>
+        </ol>
+      </div>
+
       <div class="split" style="margin-top: 50px" id="other">
         <div>
-          <h3>Not on GNOME? KDE, XFCE, Cinnamon, MATE, Sway, Hyprland…</h3>
+          <h3>On XFCE, Cinnamon, MATE, Sway, Hyprland…</h3>
           <p>Install <code>orrery-wallpaper</code> from the same release, in the same formats. It draws the
             same solar system, without the clicking: as a wallpaper kept up to date with your desktop's
             own tool, or as an animated background on Wayland compositors with layer-shell.</p>
@@ -349,7 +378,7 @@
           pauses while a window covers it. The installer needs no admin rights. The downloads are not
           signed yet, so SmartScreen may ask: click <b>More info</b>, then <b>Run anyway</b>.</p>
         <div class="actions">
-          <a class="button primary" href="https://github.com/fqazzazee/orrery/releases/download/v1.6.1/Orrery-1.6.1-win-x64-setup.exe">Download the installer</a>
+          <a class="button primary" href="https://github.com/fqazzazee/orrery/releases/download/v1.7.0/Orrery-1.7.0-win-x64-setup.exe">Download the installer</a>
           <a class="button" href="https://github.com/fqazzazee/orrery/releases/latest">Zip, Arm and Lively downloads</a>
         </div>
       </div>
@@ -392,7 +421,7 @@
         </details>
         <details>
           <summary>Can I still use desktop icons and the right-click menu?</summary>
-          <p>The right-click menu works as usual. A desktop-icons extension draws a window over the whole desktop, which takes the clicks Orrery would get; the solar system still shows and moves, but you cannot click it.</p>
+          <p>The right-click menu works as usual. On GNOME, a desktop-icons extension draws a window over the whole desktop, which takes the clicks Orrery would get; the solar system still shows and moves, but you cannot click it. On KDE Plasma both work: icons, selecting and the menu behave as before, and a click on empty desktop brings up the card for whatever is there.</p>
         </details>
         <details>
           <summary>Where is the music from?</summary>
