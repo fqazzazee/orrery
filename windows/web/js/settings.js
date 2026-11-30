@@ -38,10 +38,11 @@ const PAGES = [
     {id: 'lock', title: 'Lock screen', group: 'surface'},
     {id: 'dream', title: 'Screensaver', group: 'surface'},
     {id: 'about', title: 'About', group: 'about'},
-].filter(p => !(Host.onWindows && p.id === 'lock'));     // Windows has no live lock screen
+// Windows has no live lock screen; Plasma's lock screen cannot run the page.
+].filter(p => !((Host.onWindows || Host.onKde) && p.id === 'lock'));
 
 // Where the app's settings reach.
-const SHARED = Host.onWindows ? 'The live wallpaper and the screensaver' : 'The live wallpaper, the lock screen and the screensaver';
+const SHARED = Host.onWindows || Host.onKde ? 'The live wallpaper and the screensaver' : 'The live wallpaper, the lock screen and the screensaver';
 
 // The sections of the one long page there was, and the links that still
 // name them (the wallpaper picker's Settings opens 'wallpaper').
@@ -365,8 +366,9 @@ export class SettingsPage {
         ]);
     }
 
-    // On KDE Plasma: make Orrery the wallpaper or the lock screen's, and say
-    // when the screensaver starts, since Plasma has no screensaver to ask.
+    // On KDE Plasma: make Orrery the wallpaper, and say when the screensaver
+    // starts, since Plasma has no screensaver to ask. There is no lock screen
+    // page: kscreenlocker_greet has no Qt WebEngine to run the page in.
     _kdeSetUp(surface, status) {
         const act = action => () => {
             Host.call(action);
@@ -388,17 +390,6 @@ export class SettingsPage {
                 state('Desktop and wallpaper', false,
                     'Plasma’s own settings: pick another wallpaper there.',
                     button('Open', 'wallpaperSettings')),
-            ]);
-        }
-        if (surface === 'lock') {
-            const on = !!status.lock;
-            return this._group('Set up', 'lock-use', [
-                state(on ? 'In use' : 'Not in use', on,
-                    'The solar system behind the clock while the screen is locked.',
-                    on ? null : button('Use Orrery', 'useLockScreen')),
-                state('Screen locking', false,
-                    'Plasma’s own settings: when it locks, and the lock screen’s wallpaper.',
-                    button('Open', 'lockSettings')),
             ]);
         }
         const starts = s => s.getRaw('dream/start');

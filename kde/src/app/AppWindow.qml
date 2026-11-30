@@ -41,7 +41,6 @@ Window {
     function refreshStatus() {
         page.status = {
             wallpaper: Desktop.wallpaperInUse(),
-            lock: Desktop.lockScreenInUse(),
             dream: Orrery.setting("dream/start") === "true",
         };
     }
@@ -67,8 +66,6 @@ Window {
             keepScreenOn: true,
             useWallpaper: true,
             wallpaperSettings: true,
-            useLockScreen: true,
-            lockSettings: true,
             previewScreensaver: true,
         })
 
@@ -89,12 +86,6 @@ Window {
                 break;
             case "wallpaperSettings":
                 Desktop.openSystemSettings("kcm_wallpaper");
-                break;
-            case "useLockScreen":
-                Desktop.useLockScreen();
-                break;
-            case "lockSettings":
-                Desktop.openSystemSettings("kcm_screenlocker");
                 break;
             case "previewScreensaver":
                 Desktop.startScreensaver();

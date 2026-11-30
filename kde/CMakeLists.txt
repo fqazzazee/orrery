@@ -30,7 +30,7 @@ include(FeatureSummary)
 include(ECMQmlModule)
 
 find_package(Qt6 ${QT_MIN_VERSION} REQUIRED COMPONENTS Core Gui Widgets Qml Quick DBus WebEngineQuick WebChannel)
-find_package(KF6 ${KF_MIN_VERSION} REQUIRED COMPONENTS Config CoreAddons DBusAddons I18n IdleTime)
+find_package(KF6 ${KF_MIN_VERSION} REQUIRED COMPONENTS CoreAddons DBusAddons I18n IdleTime)
 find_package(Plasma REQUIRED)
 
 set(CMAKE_CXX_STANDARD 20)

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // What the app does to the Plasma desktop for the settings page's "Set up"
-// rows (web/js/settings.js, _kdeSetUp): make Orrery the wallpaper or the
-// lock screen's, open Plasma's own settings, and keep the screen on.
+// rows (web/js/settings.js, _kdeSetUp): make Orrery the wallpaper, open
+// Plasma's own settings, and keep the screen on.
 
 #pragma once
 
@@ -21,10 +21,7 @@ public:
     // Orrery is the wallpaper of every desktop that plasmashell has.
     Q_INVOKABLE bool wallpaperInUse() const;
     Q_INVOKABLE bool useWallpaper();
-    // Orrery draws the lock screen (kscreenlockerrc, [Greeter]).
-    Q_INVOKABLE bool lockScreenInUse() const;
-    Q_INVOKABLE bool useLockScreen();
-    // A System Settings page: "kcm_wallpaper", "kcm_screenlocker".
+    // A System Settings page: only "kcm_wallpaper" for now.
     Q_INVOKABLE bool openSystemSettings(const QString &module);
     // Starts the screensaver now, as orrery-idle would.
     Q_INVOKABLE bool startScreensaver();

@@ -4,7 +4,7 @@ Orrery, a live, OLED-black solar system as your wallpaper, ready for extensions.
 
 **Orrery for KDE Plasma.** The whole orrery on Plasma 6, with the same cards, timeline, stories and settings as the Windows and Android apps:
 
-- **A live wallpaper you can click.** Pick Orrery under **Desktop and Wallpaper**, then click a planet, a moon or a spacecraft on the desktop for its card. Desktop icons, selecting them and the right-click menu work as before. It can draw the lock screen too.
+- **A live wallpaper you can click.** Pick Orrery under **Desktop and Wallpaper**, then click a planet, a moon or a spacecraft on the desktop for its card. Desktop icons, selecting them and the right-click menu work as before.
 - **An app** with everything to explore: zoom, turn, fly in to a planet and scrub the timeline.
 - **A screensaver** on every screen when the computer sits idle, after the minutes you choose. Any key or mouse movement ends it. It waits while a video plays or something else keeps the screen on, and on battery unless you allow it.
 - **A panel widget**, in the panel or the system tray, to open the app or the screensaver and change the wallpaper's clock, speed, tour and cards.

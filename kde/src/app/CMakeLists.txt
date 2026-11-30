@@ -11,7 +11,7 @@ qt_add_qml_module(orrery
 target_compile_definitions(orrery PRIVATE ORRERY_VERSION="${PROJECT_VERSION}")
 target_link_libraries(orrery PRIVATE
     Qt6::Widgets Qt6::Quick Qt6::Qml Qt6::DBus Qt6::WebEngineQuick
-    KF6::ConfigCore KF6::CoreAddons KF6::DBusAddons KF6::I18n
+    KF6::CoreAddons KF6::DBusAddons KF6::I18n
 )
 
 install(TARGETS orrery ${KDE_INSTALL_TARGETS_DEFAULT_ARGS})

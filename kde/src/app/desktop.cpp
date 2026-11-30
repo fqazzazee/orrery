@@ -2,9 +2,6 @@
 
 #include "desktop.h"
 
-#include <KConfigGroup>
-#include <KSharedConfig>
-
 #include <QCoreApplication>
 #include <QDBusConnection>
 #include <QDBusMessage>
@@ -51,25 +48,9 @@ bool Desktop::useWallpaper()
     return wallpaperInUse();
 }
 
-bool Desktop::lockScreenInUse() const
-{
-    const auto config = KSharedConfig::openConfig(QStringLiteral("kscreenlockerrc"));
-    config->reparseConfiguration();
-    return config->group(QStringLiteral("Greeter")).readEntry("WallpaperPlugin", QString()) == WallpaperPlugin;
-}
-
-// kscreenlocker_greet reads this each time the screen locks.
-bool Desktop::useLockScreen()
-{
-    const auto config = KSharedConfig::openConfig(QStringLiteral("kscreenlockerrc"));
-    KConfigGroup greeter = config->group(QStringLiteral("Greeter"));
-    greeter.writeEntry("WallpaperPlugin", WallpaperPlugin, KConfig::Notify);
-    return config->sync();
-}
-
 bool Desktop::openSystemSettings(const QString &module)
 {
-    static const QStringList allowed = {QStringLiteral("kcm_wallpaper"), QStringLiteral("kcm_screenlocker")};
+    static const QStringList allowed = {QStringLiteral("kcm_wallpaper")};
     if (!allowed.contains(module))
         return false;
     const QString program = QStandardPaths::findExecutable(QStringLiteral("systemsettings"));

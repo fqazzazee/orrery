@@ -19,7 +19,6 @@ BuildRequires:  qt6-qtbase-devel
 BuildRequires:  qt6-qtdeclarative-devel
 BuildRequires:  qt6-qtwebengine-devel
 BuildRequires:  qt6-qtwebchannel-devel
-BuildRequires:  kf6-kconfig-devel
 BuildRequires:  kf6-kcoreaddons-devel
 BuildRequires:  kf6-kdbusaddons-devel
 BuildRequires:  kf6-ki18n-devel
@@ -37,7 +36,7 @@ the space age, with the planets turned the way they really face, their
 moons, and the spacecraft on their real paths.
 
 - A live wallpaper: click a planet or a spacecraft on the desktop for a
-  card. It can draw the lock screen too.
+  card.
 - An app with the whole orrery to explore: zoom, turn, fly in, scrub the
   timeline.
 - A screensaver that starts when the computer sits idle.

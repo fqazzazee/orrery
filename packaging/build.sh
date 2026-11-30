@@ -109,7 +109,7 @@ EOF
             # dpkg-shlibdeps say which libraries it needs.
             apt-get install -y -qq --no-install-recommends build-essential cmake extra-cmake-modules dpkg-dev \
                 qt6-base-dev qt6-declarative-dev qt6-webengine-dev qt6-webchannel-dev \
-                libkf6config-dev libkf6coreaddons-dev libkf6dbusaddons-dev libkf6i18n-dev libkf6idletime-dev \
+                libkf6coreaddons-dev libkf6dbusaddons-dev libkf6i18n-dev libkf6idletime-dev \
                 libplasma-dev >/dev/null
             arch=\$(dpkg --print-architecture)
             pkg=/build/orrery-kde

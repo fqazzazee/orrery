@@ -203,7 +203,7 @@ Clicks reach the scene wherever no window covers the desktop. A desktop-icons ex
 
 **Orrery for KDE Plasma** is the whole thing on Plasma 6, with the same page, cards, timeline, stories and settings as the Windows and Android apps:
 
-- **A live wallpaper you can click.** Click a planet, a moon or a spacecraft on the desktop and its card comes up. Your desktop icons, selecting them, and the desktop's right-click menu all work as before. It can draw the **lock screen** too.
+- **A live wallpaper you can click.** Click a planet, a moon or a spacecraft on the desktop and its card comes up. Your desktop icons, selecting them, and the desktop's right-click menu all work as before.
 - **An app** with the whole orrery to explore: scroll to zoom, drag to turn, double-click a planet to fly in, and scrub the timeline. F11 makes it full screen.
 - **A screensaver** on every screen when the computer sits idle. Any key or mouse movement ends it. It waits while a video plays or something else keeps the screen on, and on battery unless you say otherwise. Plasma still locks the screen on its own timer.
 - **A panel widget**, in the panel or the system tray, to open the app or the screensaver and change what the wallpaper shows: replay or live, the speed, a tour, and the cards.
@@ -228,7 +228,8 @@ Then log out and back in, and:
 1. **The wallpaper:** right-click the desktop, choose **Desktop and Wallpaper**, and pick **Orrery** as the wallpaper type. Or open **Orrery** from the app menu and, in its settings, choose **Live wallpaper › Use Orrery**.
 2. **The panel widget:** right-click the panel, choose **Add Widgets**, and drag **Orrery** onto it. It can also live in the system tray, under the tray's **Configure System Tray › Entries**.
 3. **The screensaver:** in Orrery's settings, under **Screensaver**, turn on **Start when idle** and choose the minutes. **Try it › Start** shows it now.
-4. **The lock screen:** in Orrery's settings, **Lock screen › Use Orrery**.
+
+Orrery doesn't draw Plasma's lock screen: the lock screen can't run the web view Orrery draws with, so keep another wallpaper there.
 
 Orrery keeps its settings in `~/.config/orrery/settings.json`, shared by the wallpaper, the widget, the app and the screensaver. The wallpaper starts with its fact cards on, since clicking for them is the point. The widget's **Cards when I click the desktop** turns them off.
 
