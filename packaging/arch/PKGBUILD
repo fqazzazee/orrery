@@ -1,17 +1,27 @@
 # Arch Linux and derivatives. Built by packaging/build.sh.
 pkgbase=orrery
-pkgname=('gnome-shell-extension-orrery' 'orrery-wallpaper')
+pkgname=('gnome-shell-extension-orrery' 'orrery-wallpaper' 'orrery-kde')
 pkgver=@VERSION@
 pkgrel=1
-arch=('any')
+# The extension and orrery-wallpaper are 'any'; orrery-kde is compiled.
+arch=('x86_64')
 url='https://github.com/fqazzazee/orrery'
 license=('GPL-2.0-or-later')
-makedepends=('glib2')
+makedepends=('glib2' 'cmake' 'extra-cmake-modules' 'qt6-webengine' 'qt6-webchannel'
+             'qt6-declarative' 'kconfig' 'kcoreaddons' 'kdbusaddons' 'ki18n' 'kidletime' 'libplasma')
 source=("orrery-${pkgver}.tar.gz")
 sha256sums=('SKIP')
+# No orrery-debug package in the release.
+options=('!debug')
+
+build() {
+    cmake -B build -S "orrery-${pkgver}/kde" -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=None
+    cmake --build build
+}
 
 package_gnome-shell-extension-orrery() {
     pkgdesc='Live, OLED-black solar system wallpaper for GNOME Shell'
+    arch=('any')
     depends=('gnome-shell>=48')
     optdepends=('gst-plugins-good: background music'
                 'gst-plugins-base: background music')
@@ -22,9 +32,18 @@ package_gnome-shell-extension-orrery() {
 
 package_orrery-wallpaper() {
     pkgdesc='Live solar system wallpaper for KDE, XFCE, Cinnamon, MATE, Sway, Hyprland and more'
+    arch=('any')
     depends=('gjs' 'gtk4')
     optdepends=('gtk4-layer-shell: animated background on Wayland compositors')
     cd "orrery-${pkgver}"
     sh packaging/install-wallpaper.sh "${pkgdir}" /usr
     install -Dm 0644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+}
+
+package_orrery-kde() {
+    pkgdesc='Live solar system for KDE Plasma: a wallpaper you can click, an app, a screensaver and a panel widget'
+    depends=('qt6-webengine' 'qt6-webchannel' 'qt6-declarative' 'kconfig' 'kcoreaddons' 'kdbusaddons'
+             'ki18n' 'kidletime' 'kirigami' 'libplasma' 'plasma-workspace')
+    DESTDIR="${pkgdir}" cmake --install build
+    install -Dm 0644 "orrery-${pkgver}/LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }

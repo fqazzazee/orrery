@@ -126,6 +126,16 @@ for (const [key, [def, surfaces]] of Object.entries(ONLY)) {
         SCHEMA[`${surface}/${key}`] = [def];
 }
 
+// When the screensaver starts, for desktops with no screensaver of their own
+// to ask (KDE Plasma): on or off, after how long without input, and on
+// battery too. GNOME keeps these in its GSettings, Windows and Android in
+// the system's own settings.
+Object.assign(SCHEMA, {
+    'dream/start': [false],
+    'dream/start-minutes': [10, {min: 1, max: 120}],
+    'dream/on-battery': [false],
+});
+
 // Every key a surface can set for itself.
 export const ownKeys = surface => Object.keys(SCHEMA).filter(k => k.startsWith(`${surface}/`)).map(k => k.slice(surface.length + 1));
 

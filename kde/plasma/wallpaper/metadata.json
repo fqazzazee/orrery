@@ -1,0 +1,18 @@
+{
+    "KPackageStructure": "Plasma/Wallpaper",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "fqazzazee"
+            }
+        ],
+        "Category": "",
+        "Description": "A live solar system: the planets where they really are, and the spacecraft of the space age. Click anything for a card.",
+        "Icon": "orrery",
+        "Id": "org.kde.orrery",
+        "License": "GPL-2.0-or-later",
+        "Name": "Orrery",
+        "Website": "https://github.com/fqazzazee/orrery"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

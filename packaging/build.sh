@@ -5,6 +5,7 @@
 #   gnome-shell-extension-orrery_VERSION-1_all.deb      Debian, Ubuntu, Pop!_OS, Mint
 #   gnome-shell-extension-orrery-VERSION-1-any.pkg.tar.zst   Arch, Manjaro, EndeavourOS
 #   orrery-wallpaper-...   the same three, for other desktops (KDE, XFCE, Sway...)
+#   orrery-kde-...         the same three, for KDE Plasma 6 (x86_64: compiled)
 #   orrery-VERSION.tar.gz, PKGBUILD, the specs, SHA256SUMS
 #
 # Each package is built with its own distro's tools in a container (podman,
@@ -69,13 +70,14 @@ EOF
         ;;
     rpm)
         echo "== rpm (Fedora)"
-        for spec in $NAME orrery-wallpaper; do
+        for spec in $NAME orrery-wallpaper orrery-kde; do
             fill packaging/rpm/$spec.spec "$DIST/$spec.spec"
         done
         run registry.fedoraproject.org/fedora:latest "
-            dnf -y -q install rpm-build glib2 systemd-rpm-macros >/dev/null
+            dnf -y -q install rpm-build glib2 systemd-rpm-macros 'dnf-command(builddep)' >/dev/null
+            dnf -y -q builddep /dist/orrery-kde.spec >/dev/null
             mkdir -p ~/rpmbuild/SOURCES && cp /dist/orrery-$VERSION.tar.gz ~/rpmbuild/SOURCES/
-            for spec in $NAME orrery-wallpaper; do
+            for spec in $NAME orrery-wallpaper orrery-kde; do
                 rpmbuild -bb --quiet --define '_rpmfilename %%{NAME}-%%{VERSION}-%%{RELEASE}.%%{ARCH}.rpm' --define 'dist %{nil}' /dist/\$spec.spec
             done
             cp ~/rpmbuild/RPMS/*.rpm /dist/ && chmod 0644 /dist/*.rpm"
@@ -84,6 +86,7 @@ EOF
         echo "== deb (Debian)"
         fill packaging/deb/control "$DIST/control-$NAME"
         fill packaging/deb/control-wallpaper "$DIST/control-orrery-wallpaper"
+        fill packaging/deb/control-kde "$DIST/control-orrery-kde"
         run docker.io/library/debian:stable "
             apt-get update -qq && apt-get install -y -qq --no-install-recommends libglib2.0-bin >/dev/null
             mkdir -p /build && cd /build && tar -xzf /dist/orrery-$VERSION.tar.gz
@@ -101,6 +104,26 @@ EOF
                 echo \"Installed-Size: \$(du -sk \$pkg/usr | cut -f1)\" >> \$pkg/DEBIAN/control
                 dpkg-deb --root-owner-group -Zxz --build \$pkg /dist/\${name}_$VERSION-1_all.deb >/dev/null
             done
+
+            # orrery-kde is compiled: build it with CMake, and let
+            # dpkg-shlibdeps say which libraries it needs.
+            apt-get install -y -qq --no-install-recommends build-essential cmake extra-cmake-modules dpkg-dev \
+                qt6-base-dev qt6-declarative-dev qt6-webengine-dev qt6-webchannel-dev \
+                libkf6config-dev libkf6coreaddons-dev libkf6dbusaddons-dev libkf6i18n-dev libkf6idletime-dev \
+                libplasma-dev >/dev/null
+            arch=\$(dpkg --print-architecture)
+            pkg=/build/orrery-kde
+            cmake -B /build/kde -S orrery-$VERSION/kde -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=Release -Wno-dev >/dev/null
+            cmake --build /build/kde -j\$(nproc) >/dev/null
+            DESTDIR=\$pkg cmake --install /build/kde >/dev/null
+            install -d \$pkg/DEBIAN \$pkg/usr/share/doc/orrery-kde
+            install -m 0644 orrery-$VERSION/README.md \$pkg/usr/share/doc/orrery-kde/
+            install -m 0644 orrery-$VERSION/LICENSE \$pkg/usr/share/doc/orrery-kde/copyright
+            mkdir -p /build/shlibs/debian && touch /build/shlibs/debian/control
+            shlibs=\$(cd /build/shlibs && dpkg-shlibdeps -O \$(find \$pkg -type f \( -name '*.so' -o -path '*/bin/*' \)) | sed 's/^shlibs:Depends=//')
+            sed -e \"s/@ARCH@/\$arch/\" -e \"s/@SHLIBS@/\$shlibs/\" /dist/control-orrery-kde > \$pkg/DEBIAN/control
+            echo \"Installed-Size: \$(du -sk \$pkg/usr | cut -f1)\" >> \$pkg/DEBIAN/control
+            dpkg-deb --root-owner-group -Zxz --build \$pkg /dist/orrery-kde_$VERSION-1_\$arch.deb >/dev/null
             chmod 0644 /dist/*.deb"
         rm -f "$DIST"/control-*
         ;;
@@ -109,6 +132,8 @@ EOF
         fill packaging/arch/PKGBUILD "$DIST/PKGBUILD"
         run docker.io/library/archlinux:latest "
             pacman -Syu --noconfirm --needed -q base-devel glib2 >/dev/null 2>&1
+            # makepkg runs as builder, who cannot install: the makedepends first.
+            source /dist/PKGBUILD && pacman -S --noconfirm --needed -q \"\${makedepends[@]}\" >/dev/null 2>&1
             useradd -m builder
             install -d -o builder /build
             cp /dist/PKGBUILD /dist/orrery-$VERSION.tar.gz /build/ && chown builder /build/*

@@ -1,7 +1,8 @@
 // What the page asks of whatever runs it: on Android, the app's WebView
 // bridge (window.OrreryHost, see android/.../Bridge.kt); on Windows, the
 // WebView2 host object (windows/Orrery/Bridge.cs), which also sets
-// window.OrreryPlatform; in a plain browser, local storage and the URL.
+// window.OrreryPlatform; on KDE Plasma, kde/src/qml/shim.js; in a plain
+// browser, local storage and the URL.
 //
 // The host calls back into the page through window.orrery.fromHost(type,
 // data), with type one of: setting, surface, visible, power, insets,
@@ -40,11 +41,13 @@ if (!window.OrreryHost && new URLSearchParams(location.search).get('platform') =
 
 const bridge = window.OrreryHost ?? null;
 
-// 'android', 'windows' or 'browser'. Windows plays music and reads the
-// battery as a browser does, so only Android takes the Android paths.
+// 'android', 'windows', 'kde' or 'browser'. Windows and KDE play music and
+// read the battery as a browser does, so only Android takes the Android
+// paths.
 export const platform = bridge ? (window.OrreryPlatform ?? 'android') : 'browser';
 export const onAndroid = platform === 'android';
 export const onWindows = platform === 'windows';
+export const onKde = platform === 'kde';
 
 export function backend() {
     if (!bridge)

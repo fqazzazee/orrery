@@ -1,0 +1,25 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "fqazzazee"
+            }
+        ],
+        "Category": "Astronomy",
+        "Description": "Open Orrery, start its screensaver, and change what the live wallpaper shows",
+        "EnabledByDefault": true,
+        "FormFactors": [
+            "desktop",
+            "panel"
+        ],
+        "Icon": "orrery",
+        "Id": "org.kde.orrery.panel",
+        "License": "GPL-2.0-or-later",
+        "Name": "Orrery",
+        "Website": "https://github.com/fqazzazee/orrery"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-NotificationArea": "true",
+    "X-Plasma-NotificationAreaCategory": "ApplicationStatus"
+}
