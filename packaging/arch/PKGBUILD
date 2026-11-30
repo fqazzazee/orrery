@@ -8,7 +8,7 @@ arch=('x86_64')
 url='https://github.com/fqazzazee/orrery'
 license=('GPL-2.0-or-later')
 makedepends=('glib2' 'cmake' 'extra-cmake-modules' 'qt6-webengine' 'qt6-webchannel'
-             'qt6-declarative' 'kcoreaddons' 'kdbusaddons' 'ki18n' 'kidletime' 'libplasma')
+             'qt6-declarative' 'kconfig' 'kcoreaddons' 'kdbusaddons' 'ki18n' 'kidletime' 'libplasma')
 source=("orrery-${pkgver}.tar.gz")
 sha256sums=('SKIP')
 # No orrery-debug package in the release.

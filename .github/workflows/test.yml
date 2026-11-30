@@ -29,7 +29,7 @@ jobs:
       - name: Install the build dependencies
         run: |
           pacman -Syu --noconfirm --needed -q base-devel cmake extra-cmake-modules qt6-webengine qt6-webchannel \
-            qt6-declarative kcoreaddons kdbusaddons ki18n kidletime libplasma
+            qt6-declarative kconfig kcoreaddons kdbusaddons ki18n kidletime libplasma
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false

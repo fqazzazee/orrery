@@ -19,6 +19,8 @@ BuildRequires:  qt6-qtbase-devel
 BuildRequires:  qt6-qtdeclarative-devel
 BuildRequires:  qt6-qtwebengine-devel
 BuildRequires:  qt6-qtwebchannel-devel
+# libplasma's CMake config needs KConfig's, which libplasma-devel does not pull in.
+BuildRequires:  kf6-kconfig-devel
 BuildRequires:  kf6-kcoreaddons-devel
 BuildRequires:  kf6-kdbusaddons-devel
 BuildRequires:  kf6-ki18n-devel
